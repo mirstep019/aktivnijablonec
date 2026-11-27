@@ -1,54 +1,25 @@
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aktivní Jablonec — sdružení nezávislých kandidátů | Komunální volby 2026</title>
-<meta name="description" content="Aktivní Jablonec je sdružení nezávislých kandidátů pro komunální volby 2026 v Jablonci nad Jizerou. Chceme město s novou energií pro rodiny, seniory i spolky.">
-<link rel="canonical" href="https://www.aktivnijablonec.cz/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="cs_CZ">
-<meta property="og:site_name" content="Aktivní Jablonec">
-<meta property="og:title" content="Aktivní Jablonec — sdružení nezávislých kandidátů | Komunální volby 2026">
-<meta property="og:description" content="Aktivní Jablonec je sdružení nezávislých kandidátů pro komunální volby 2026 v Jablonci nad Jizerou. Chceme město s novou energií pro rodiny, seniory i spolky.">
-<meta property="og:url" content="https://www.aktivnijablonec.cz/">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Aktivní Jablonec — sdružení nezávislých kandidátů">
-<meta name="twitter:description" content="Sdružení nezávislých kandidátů pro komunální volby 2026 v Jablonci nad Jizerou.">
-<link rel="stylesheet" href="/style.css">
-</head>
-<body>
+---
+layout: default
+title: Aktivní Jablonec — sdružení nezávislých kandidátů | Jablonec nad Jizerou
+description: Aktivní Jablonec — sdružení nezávislých kandidátů v Jablonci nad Jizerou. Informujeme o dění ve městě a v zastupitelstvu, srozumitelně a včas.
+---
+{%- assign uvod = site.data.uvod -%}
+{%- assign web = site.data.web -%}
+{%- assign ma_site = false -%}
+{%- assign ma_fb = false -%}
+{%- if web.facebook != "" and web.facebook -%}{%- assign ma_site = true -%}{%- assign ma_fb = true -%}{%- endif -%}
+{%- if web.instagram != "" and web.instagram -%}{%- assign ma_site = true -%}{%- endif -%}
 
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="/">
-      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <path d="M2 25L11 10L15.5 17L19 12L30 25H2Z" fill="currentColor"/>
-        <circle cx="23" cy="8" r="2.4" fill="currentColor"/>
-      </svg>
-      <span class="brand-text">Aktivní Jablonec<span>Sdružení nezávislých kandidátů</span></span>
-    </a>
-    <nav class="main-nav" aria-label="Hlavní navigace">
-      <ul>
-        <li><a href="/" aria-current="page">Domů</a></li>
-        <li><a href="/o-nas/">Program a kandidáti</a></li>
-        <li><a href="/akce/">Akce</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<section class="hero">
+<section class="hero hero-compact">
   <div class="hero-inner">
-    <span class="eyebrow" style="color:#ffd966;">Komunální volby 2026</span>
-    <h1 class="poster-text">Chceme pro Jablonec nad Jizerou novou energii.</h1>
-    <blockquote class="quote-block" style="color:#eef2ff; border-left-color:#ffd966;">
-      „Chceme město s novou energií — kde mají mladé rodiny místo k bydlení, senioři péči, spolky podporu a úřad otevřené dveře pro každého."
-    </blockquote>
+    <span class="eyebrow" style="color:#ffd966;">{{ uvod.nadtitulek }}</span>
+    <h1 class="poster-text">{{ uvod.nadpis }}</h1>
+    {% if uvod.podnadpis %}<p class="lead">{{ uvod.podnadpis }}</p>{% endif %}
     <div class="cta-row">
-      <a class="btn btn-primary" href="/akce/">Pozvánka na besedu</a>
-      <a class="btn btn-outline" href="/o-nas/">Program a kandidáti</a>
+      {% for t in uvod.tlacitka %}
+      <a class="btn {% if forloop.first %}btn-primary{% else %}btn-outline{% endif %}" href="{{ t.odkaz }}">{{ t.text }}</a>
+      {% endfor %}
+      {% if ma_site %}<span class="hero-social">{% include socialni-site.html jen_ikony=true %}</span>{% endif %}
     </div>
   </div>
   <svg class="ridge ridge-flip" viewBox="0 0 1200 46" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -56,125 +27,164 @@
   </svg>
 </section>
 
+{%- comment -%} ---------- Aktuality: hlavní + menší ---------- {%- endcomment -%}
 <section>
   <div class="wrap">
-    <div class="section-head">
-      <span class="eyebrow">Náš program</span>
-      <h2>Čtyři oblasti, na kterých nám záleží</h2>
-      <p>Nechceme jen slibovat — máme konkrétní kroky pro bydlení, školství, péči o lidi i hospodaření města.</p>
+    <div class="section-head section-head-row">
+      <div>
+        <span class="eyebrow">Aktuálně</span>
+        <h2>Co je nového</h2>
+      </div>
+      <a href="/aktuality/">Všechny aktuality →</a>
     </div>
-    <div class="card-grid">
-      <div class="card">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 21V10L12 4L20 10V21H4Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 21V14H15V21" stroke="currentColor" stroke-width="1.6"/></svg>
-        <h3>Bydlení, rodina a moderní úřad</h3>
-        <p>Nové parcely pro rodinné domy, rychlejší rekonstrukce obecních bytů, otevřený úřad a nové infocentrum pro naše město.</p>
-      </div>
-      <div class="card">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 19V8L12 3L20 8V19H4Z" stroke="currentColor" stroke-width="1.6"/><path d="M12 3V13" stroke="currentColor" stroke-width="1.6"/></svg>
-        <h3>Kvalitní škola a aktivní volný čas</h3>
-        <p>Moderní školství, dokončení inline dráhy a cyklostezky, naučné stezky a celoroční koupaliště i lyžařský areál.</p>
-      </div>
-      <div class="card">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21C12 21 4 15.5 4 9.5C4 6.5 6.5 4.5 9 5C10.5 5.3 11.5 6.5 12 7.5C12.5 6.5 13.5 5.3 15 5C17.5 4.5 20 6.5 20 9.5C20 15.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/></svg>
-        <h3>Bezpečná infrastruktura a Senior taxi</h3>
-        <p>Sousedské taxi pro seniory, revitalizace náměstí a bezpečnější ulice i zastávky pro všechny.</p>
-      </div>
-      <div class="card">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <h3>Aktivní dotace a odpovědné hospodaření</h3>
-        <p>Aktivní vyhledávání krajských, státních i evropských dotací a smysluplné investice do rozvoje města.</p>
-      </div>
+    {%- assign pocet = uvod.pocet_aktualit | default: 4 -%}
+    {% if site.posts.size > 0 %}
+    <div class="news-grid">
+      {% for p in site.posts limit: pocet %}
+      {%- assign m = p.date | date: "%-m" | minus: 1 -%}
+      {%- capture datum -%}{{ p.date | date: "%-d" }}. {{ site.mesice[m] }} {{ p.date | date: "%Y" }}{%- endcapture -%}
+      {% if forloop.first %}
+      <article class="news-featured{% unless p.foto %} no-photo{% endunless %}">
+        {% if p.foto %}<a class="news-media" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.foto }}" alt=""></a>{% endif %}
+        <div class="news-body">
+          <p class="news-meta">{% if p.stitek %}<span class="tag">{{ p.stitek }}</span>{% endif %}<span>{{ datum }}</span></p>
+          <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+          <p>{{ p.content | strip_html | normalize_whitespace | truncatewords: 55, "…" }}</p>
+          <a class="news-more" href="{{ p.url }}">Číst celý příspěvek →</a>
+        </div>
+      </article>
+      {% if forloop.length > 1 %}<div class="news-side">{% endif %}
+      {% else %}
+        <a class="news-mini" href="{{ p.url }}">
+          <p class="news-meta">{% if p.stitek %}<span class="tag">{{ p.stitek }}</span>{% endif %}<span>{{ datum }}</span></p>
+          <h3>{{ p.title }}</h3>
+          <p>{{ p.content | strip_html | normalize_whitespace | truncatewords: 18, "…" }}</p>
+        </a>
+      {% endif %}
+      {% if forloop.last and forloop.length > 1 %}</div>{% endif %}
+      {% endfor %}
     </div>
-    <p style="margin-top:1.6rem;"><a href="/o-nas/">Přečíst si celý program a kandidátní listinu →</a></p>
+    {% else %}
+    <p>Zatím tu nejsou žádné aktuality.</p>
+    {% endif %}
   </div>
 </section>
 
+{%- comment -%} ---------- Co se podařilo ---------- {%- endcomment -%}
+{% if uvod.uspechy and uvod.uspechy.size > 0 %}
 <section class="alt">
   <div class="wrap">
     <div class="section-head">
-      <span class="eyebrow">Aktuálně</span>
-      <h2>Aktuality</h2>
+      <span class="eyebrow">Výsledky</span>
+      <h2>{{ uvod.uspechy_nadpis | default: "Co se podařilo" }}</h2>
     </div>
-    <div class="event-list">
-      <div class="event">
-           <div class="date"><span class="day">27</span><span class="month">List 2026</span></div>
+    <div class="wins">
+      {% for u in uvod.uspechy %}
+      <div class="win">
+        <svg class="win-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" opacity=".15"/><path d="M7 12.5L10.5 16L17 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div>
-          <span class="tag">Shrnutí veřejného zasedání zastupitelstva 25. 11. 2026</span>
-          <h3>Děkujeme za Vaši důvěru</h3>
- 
-<p>Na druhém veřejném zasedání zastupitelstva, které bylo svoláno na základě zákonné možnosti jedné třetiny zastupitelů ve spolupráci s KDU-ČSL, se podařilo projednat a schválit několik důležitých kroků pro fungování města:</p>
-<ul>
-<li><strong>Aktualizovaný Jednací řád zastupitelstva:</strong> Schválené znění upřesňuje pravidla jednání zastupitelstva dle platné legislativy. Návrh na zařazení možnosti distanční účasti členů zastupitelstva přijat nebyl.</li>
-<li><strong>Směrnice pro přidělování bytů v Domě s pečovatelskou službou (DPS):</strong> Tento dokument ve městě dosud chyběl a byty přidělovala Rada města bez pevně stanovených kritérií. Nová směrnice zavádí jasná a transparentní pravidla. Žádosti bude nově posuzovat Bytová komise a na základě směrnice doporučí Radě města návrhy ke schválení.</li>
-<li><strong>Vyhodnocení nabídky pro SMS informování občanů:</strong> Vedení města má do příštího veřejného zasedání zastupitelstva (v polovině prosince) připravit vyhodnocení nejvýhodnější varianty hromadného informování občanů prostřednictvím SMS zpráv.</li>
-<li><strong>Setkávání zastupitelů s občany mimo zasedání:</strong> Zastupitelé se shodli na přípravě formátu neformálních setkání s občany nad tématy, která navrhnou samotní obyvatelé města.</li>
-</ul>
-<h2>Informovanost občanů a průběh diskuze</h2>
-<p>Z diskuze s občany znovu vyplynulo, že informovanost ze strany města je vnímána velmi kriticky. Ukázalo se, že město již disponuje nástroji pro usnadnění plateb i zasílání informací, nedaří se mu ale tyto možnosti občanům dostatečně srozumitelně představit a zpřístupnit. Právě na zlepšení této komunikace chceme dále pracovat.</p>
-<p>Děkujeme všem občanům za hojnou účast na zasedání i za věcné podněty a příspěvky do diskuze. Vážíme si zájmu o dění ve městě a ochoty zapojit se do hledání praktických řešení.</p>
-       </div>
-      </div>
-         <div class="event">
-        <div class="date"><span class="day">11</span><span class="month">Říj 2026</span></div>
-        <div>
-          <span class="tag">Poděkování</span>
-          <h3>Děkujeme za Vaši důvěru</h3>
-          <p>Děkujeme všem našim voličům za každý hlas, který jste nám dali. Nesmírně si vážíme Vaší důvěry – je pro nás velkou motivací do další práce pro naši obec.</p>
-          <p>Věříme, že se na jednáních zastupitelstva budeme potkávat v ještě větším počtu než dosud a že příležitostí k osobním setkáním s Vámi nad rozvojem Jablonce nad Jizerou bude celkově mnohem více. Velmi si ceníme Vaší otevřenosti a komunikace. Považujeme ji za klíčovou pro fungování naší obce, ve které by lži a nevraživost neměly mít nikdy žádné místo.</p>
-          <p>Gratulujeme všem zvoleným zastupitelům a těšíme se na konstruktivní a plodnou spolupráci.</p>
+          <p>{{ u.text }}</p>
+          {%- if u.datum -%}{%- assign m = u.datum | date: "%-m" | minus: 1 -%}{%- endif -%}
+          <p class="win-meta">{% if u.datum %}{{ u.datum | date: "%-d" }}. {{ site.mesice[m] }} {{ u.datum | date: "%Y" }}{% endif %}{% if u.odkaz and u.odkaz != "" %}{% if u.datum %} · {% endif %}<a href="{{ u.odkaz }}">Více →</a>{% endif %}</p>
         </div>
       </div>
-      <div class="event past">
-        <div class="date"><span class="day">1</span><span class="month">Říj 2026</span></div>
-        <div>
-          <span class="tag">Veřejná beseda</span>
-          <h3>Předvolební beseda s občany</h3>
-          <p>Ve čtvrtek od 18:00 v Kulturním domě. Přijďte s námi probrat budoucnost Jablonce nad Jizerou u drobného občerstvení — těšíme se na vaše dotazy.</p>
-        </div>
-      </div>
+      {% endfor %}
     </div>
-    <p style="margin-top:1.6rem;"><a href="/akce/">Více o akci →</a></p>
   </div>
 </section>
+{% endif %}
+
+{%- comment -%} ---------- Nejbližší akce (jen pokud nějaké jsou) ---------- {%- endcomment -%}
+{%- assign dnes = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign nadchazejici = "" | split: "" -%}
+{%- assign akce_vzestupne = site.akce | sort: "date" -%}
+{%- for a in akce_vzestupne -%}
+  {%- assign d = a.date | date: "%Y%m%d" | plus: 0 -%}
+  {%- if d >= dnes -%}{%- assign nadchazejici = nadchazejici | push: a -%}{%- endif -%}
+{%- endfor -%}
+{% if nadchazejici.size > 0 %}
+<section data-akce-blok>
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <div>
+        <span class="eyebrow">Připravujeme</span>
+        <h2>Nejbližší akce</h2>
+      </div>
+      <a href="/akce/">Všechny akce →</a>
+    </div>
+    <div class="event-list">
+      {% for a in nadchazejici limit: 3 %}{% include akce-polozka.html akce=a skryt_po_konani=true %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{%- comment -%} ---------- Program ve zkratce ---------- {%- endcomment -%}
+<section{% unless uvod.uspechy and uvod.uspechy.size > 0 %} class="alt"{% endunless %}>
+  <div class="wrap">
+    <div class="section-head section-head-row">
+      <div>
+        <span class="eyebrow">Náš program</span>
+        <h2>{{ uvod.program_nadpis }}</h2>
+        {% if uvod.program_text %}<p>{{ uvod.program_text }}</p>{% endif %}
+      </div>
+      <a href="/o-nas/">Celý program →</a>
+    </div>
+    <div class="card-grid card-grid-compact">
+      {% for oblast in site.data.program.oblasti %}
+      <a class="card card-link" href="/o-nas/">
+        {% include ikona-programu.html cislo=forloop.index %}
+        <h3>{{ oblast.kratky_nazev | default: oblast.nazev }}</h3>
+        <p>{{ oblast.kratky_popis }}</p>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{%- comment -%} ---------- Sociální sítě ---------- {%- endcomment -%}
+{% if ma_site %}
+<section class="alt">
+  <div class="wrap social-section{% if ma_fb and web.zobrazit_facebook_prispevky %} has-feed{% endif %}">
+    <div>
+      <span class="eyebrow">Sledujte nás</span>
+      <h2>Novinky i na sociálních sítích</h2>
+      <p class="social-text">Fotky z akcí, pozvánky a rychlé informace o dění ve městě zveřejňujeme také na sociálních sítích.</p>
+      <div class="social-row">{% include socialni-site.html %}</div>
+    </div>
+    {% if ma_fb and web.zobrazit_facebook_prispevky %}
+    <div class="fb-feed" data-fb-url="{{ web.facebook }}">
+      <p><strong>Poslední příspěvky z Facebooku</strong></p>
+      <p class="fb-note">Po kliknutí se načte obsah z Facebooku. Facebook přitom může ukládat cookies.</p>
+      <button type="button" class="btn btn-primary" data-fb-load>Zobrazit příspěvky</button>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
 
 <section>
   <div class="wrap">
     <div class="panel">
-      <h2>Chcete nám pomoct?</h2>
-      <p>Nemusíte kandidovat, abyste mohli pomoct. Přijďte na besedu, dejte nám vědět svůj názor, nebo se ozvěte, pokud chcete s kampaní pomoct.</p>
+      <h2>{{ uvod.panel_nadpis }}</h2>
+      <p>{{ uvod.panel_text }}</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="mailto:aktivnijablonecek@email.cz">Napsat nám</a>
-        <a class="btn btn-outline" href="/o-nas/">Náš program</a>
+        <a class="btn btn-primary" href="mailto:{{ web.email }}">Napsat nám</a>
+        <a class="btn btn-outline" href="/aktuality/">Aktuality</a>
       </div>
     </div>
   </div>
 </section>
 
-<footer class="site-footer">
-  <div class="footer-inner">
-    <div>
-      <h4>Aktivní Jablonec</h4>
-      <p>Sdružení nezávislých kandidátů pro komunální volby 2026 v Jablonci nad Jizerou.</p>
-    </div>
-    <div>
-      <h4>Navigace</h4>
-      <ul>
-        <li><a href="/">Domů</a></li>
-        <li><a href="/o-nas/">Program a kandidáti</a></li>
-        <li><a href="/akce/">Akce</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4>Kontakt</h4>
-      <ul>
-        <li><a href="mailto:aktivnijablonecek@email.cz">aktivnijablonecek@email.cz</a></li>
-        <li>Jablonec nad Jizerou</li>
-        <li><a href="https://www.aktivnijablonec.cz">www.aktivnijablonec.cz</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="footer-bottom">&copy; 2026 Aktivní Jablonec — sdružení nezávislých kandidátů.</div>
-</footer>
-
-</body>
-</html>
+<script>
+document.querySelectorAll('[data-fb-load]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var box = b.closest('.fb-feed');
+    var w = Math.min(500, Math.max(280, Math.floor(box.clientWidth)));
+    var src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(box.getAttribute('data-fb-url')) +
+      '&tabs=timeline&width=' + w + '&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
+    box.innerHTML = '<iframe title="Příspěvky z Facebooku" src="' + src + '" width="' + w + '" height="560" style="border:none;overflow:hidden;max-width:100%" scrolling="no" frameborder="0" allowfullscreen="true" allow="encrypted-media; picture-in-picture; web-share"></iframe>';
+    box.classList.add('loaded');
+  });
+});
+</script>

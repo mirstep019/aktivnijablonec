@@ -1,0 +1,34 @@
+# Nastavení webu Aktivní Jablonec (Jekyll — GitHub Pages ho sestaví automaticky)
+title: Aktivní Jablonec
+url: "https://www.aktivnijablonec.cz"
+lang: cs
+timezone: Europe/Prague
+
+# Aktuality jsou ve složce _posts, adresa např. /aktuality/2026/dekujeme-za-vasi-duveru/
+permalink: /aktuality/:year/:title/
+# Bez toho by Jekyll skryl aktuality a akce s datem v budoucnosti (např. pozvánky).
+future: true
+
+collections:
+  akce:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: aktualita
+
+plugins:
+  - jekyll-sitemap
+
+exclude:
+  - DEPLOY.md
+  - NAVOD-PRO-SPRAVCE.md
+  - og-image-sablona.html
+  - .pages.yml
+
+mesice_kratce: [Led, Úno, Bře, Dub, Kvě, Čvn, Čvc, Srp, Zář, Říj, Lis, Pro]
+dny: [Neděle, Pondělí, Úterý, Středa, Čtvrtek, Pátek, Sobota]
+mesice: [ledna, února, března, dubna, května, června, července, srpna, září, října, listopadu, prosince]

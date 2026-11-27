@@ -1,0 +1,2 @@
+{%- assign m = include.datum | date: "%-m" | minus: 1 -%}
+<div class="date"><span class="day">{{ include.datum | date: "%-d" }}</span><span class="month">{{ site.mesice_kratce[m] }} {{ include.datum | date: "%Y" }}</span></div>

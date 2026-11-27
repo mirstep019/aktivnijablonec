@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+{%- if page.url == "/" -%}
+  {%- assign plny_titulek = page.title -%}
+{%- else -%}
+  {%- assign plny_titulek = page.title | append: " — Aktivní Jablonec" -%}
+{%- endif -%}
+{%- assign popis = page.description | default: page.content | strip_html | normalize_whitespace | truncate: 160 %}
+<title>{{ plny_titulek }}</title>
+<meta name="description" content="{{ popis | escape }}">
+{%- if page.noindex %}
+<meta name="robots" content="noindex">
+{%- else %}
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- endif %}
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="{% if page.collection == "posts" %}article{% else %}website{% endif %}">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Aktivní Jablonec">
+<meta property="og:title" content="{{ plny_titulek | escape }}">
+<meta property="og:description" content="{{ popis | escape }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+{%- if page.foto %}
+<meta property="og:image" content="{{ site.url }}{{ page.foto }}">
+{%- endif %}
+<meta name="twitter:card" content="{% if page.foto %}summary_large_image{% else %}summary{% endif %}">
+<meta name="twitter:title" content="{{ plny_titulek | escape }}">
+<meta name="twitter:description" content="{{ popis | escape }}">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+{% include header.html %}
+
+{{ content }}
+
+{% include footer.html %}
+
+<script>
+/* Akce, jejichž datum už minulo, se označí jako proběhlé (a na úvodní stránce skryjí),
+   i když se web mezitím znovu nesestavil. */
+(function () {
+  var dnes = new Date(); dnes.setHours(0, 0, 0, 0);
+  document.querySelectorAll('[data-akce-datum]').forEach(function (el) {
+    var d = new Date(el.getAttribute('data-akce-datum') + 'T00:00:00');
+    if (d < dnes) {
+      el.classList.add('past');
+      if (el.hasAttribute('data-skryt-po-konani')) el.hidden = true;
+    }
+  });
+  document.querySelectorAll('[data-akce-blok]').forEach(function (blok) {
+    if (!blok.querySelector('[data-akce-datum]:not([hidden])')) blok.hidden = true;
+  });
+})();
+</script>
+</body>
+</html>

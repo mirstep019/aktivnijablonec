@@ -1,0 +1,13 @@
+{%- assign a = include.akce -%}
+<div class="event" data-akce-datum="{{ a.date | date: "%Y-%m-%d" }}"{% if include.skryt_po_konani %} data-skryt-po-konani{% endif %}>
+  {% include datum.html datum=a.date %}
+  <div>
+    {% if a.stitek %}<span class="tag">{{ a.stitek }}</span>{% endif %}
+    <h3>{{ a.title }}</h3>
+    {%- assign den = a.date | date: "%w" | plus: 0 -%}
+    {%- capture kdy -%}{{ site.dny[den] }} {% include datum-dlouhe.html datum=a.date %}{% if a.cas %} od {{ a.cas }}{% endif %}{% if a.misto %}, {{ a.misto }}{% endif %}{%- endcapture %}
+    <p class="event-when">{{ kdy | strip_newlines }}</p>
+    {% if a.foto %}<img class="event-photo" src="{{ a.foto }}" alt="{{ a.title | escape }}" loading="lazy">{% endif %}
+    <div class="post-body">{{ a.content | markdownify }}</div>
+  </div>
+</div>

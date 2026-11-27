@@ -1,0 +1,27 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h4>Aktivní Jablonec</h4>
+      <p>{{ site.data.web.popis }}</p>
+    </div>
+    <div>
+      <h4>Navigace</h4>
+      <ul>
+        <li><a href="/">Domů</a></li>
+        <li><a href="/aktuality/">Aktuality</a></li>
+        <li><a href="/o-nas/">Program a kandidáti</a></li>
+        <li><a href="/akce/">Akce</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Kontakt</h4>
+      <ul>
+        <li><a href="mailto:{{ site.data.web.email }}">{{ site.data.web.email }}</a></li>
+        <li>Jablonec nad Jizerou</li>
+        <li><a href="https://www.aktivnijablonec.cz">www.aktivnijablonec.cz</a></li>
+      </ul>
+      <div class="footer-social">{% include socialni-site.html jen_ikony=true %}</div>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; {{ site.time | date: "%Y" }} {{ site.data.web.paticka }}</div>
+</footer>

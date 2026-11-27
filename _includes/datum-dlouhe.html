@@ -1,0 +1,2 @@
+{%- assign m = include.datum | date: "%-m" | minus: 1 -%}
+{{ include.datum | date: "%-d" }}. {{ site.mesice[m] }} {{ include.datum | date: "%Y" }}

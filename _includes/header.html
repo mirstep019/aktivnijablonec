@@ -1,0 +1,19 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M2 25L11 10L15.5 17L19 12L30 25H2Z" fill="currentColor"/>
+        <circle cx="23" cy="8" r="2.4" fill="currentColor"/>
+      </svg>
+      <span class="brand-text">Aktivní Jablonec<span>Sdružení nezávislých kandidátů</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Hlavní navigace">
+      <ul>
+        <li><a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Domů</a></li>
+        <li><a href="/aktuality/"{% if page.url contains "/aktuality/" %} aria-current="page"{% endif %}>Aktuality</a></li>
+        <li><a href="/o-nas/"{% if page.url == "/o-nas/" %} aria-current="page"{% endif %}>Program a kandidáti</a></li>
+        <li><a href="/akce/"{% if page.url == "/akce/" %} aria-current="page"{% endif %}>Akce</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

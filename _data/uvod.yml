@@ -1,0 +1,24 @@
+nadtitulek: Aktivní Jablonec
+nadpis: Informujeme o dění v Jablonci nad Jizerou
+podnadpis: Srozumitelně a včas — co se projednává v zastupitelstvu, co se podařilo prosadit a kde se můžete zapojit.
+tlacitka:
+  - text: Aktuality
+    odkaz: /aktuality/
+  - text: Co prosazujeme
+    odkaz: /o-nas/
+pocet_aktualit: 4
+uspechy_nadpis: Co se podařilo
+uspechy:
+  - text: Směrnice pro přidělování bytů v Domě s pečovatelskou službou — jasná a transparentní pravidla místo rozhodování bez kritérií
+    datum: 2026-11-25
+    odkaz: /aktuality/2026/shrnuti-zasedani-zastupitelstva-25-11-2026/
+  - text: Aktualizovaný jednací řád zastupitelstva podle platné legislativy
+    datum: 2026-11-25
+    odkaz: /aktuality/2026/shrnuti-zasedani-zastupitelstva-25-11-2026/
+  - text: Dohoda na pravidelných setkáních zastupitelů s občany nad tématy, která navrhnou sami obyvatelé
+    datum: 2026-11-25
+    odkaz: /aktuality/2026/shrnuti-zasedani-zastupitelstva-25-11-2026/
+program_nadpis: Co prosazujeme
+program_text: Náš program pro Jablonec nad Jizerou ve čtyřech oblastech.
+panel_nadpis: Máte podnět nebo dotaz?
+panel_text: Napište nám, co vás v Jablonci nad Jizerou trápí nebo co byste chtěli zlepšit. Každou zprávu si přečteme a ozveme se.

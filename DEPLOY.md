@@ -1,11 +1,19 @@
 # Nasazení webu Aktivní Jablonec
 
 ## Co je v této složce
-- `index.html`, `o-nas.html`, `akce.html`, `404.html` — stránky webu
+Web sestavuje **Jekyll** (GitHub Pages to dělá automaticky po každé změně). Obsah upravují správci v **Pages CMS**, viz `NAVOD-PRO-SPRAVCE.md`.
+
+- `index.html`, `aktuality/`, `o-nas/`, `akce/`, `spravce/`, `404.html` — stránky webu (šablony, texty berou z `_data`)
+- `_layouts/`, `_includes/` — společná kostra stránek (hlavička, patička, položky seznamů)
+- `_posts/` — aktuality, jeden soubor = jeden příspěvek
+- `_akce/` — akce, jeden soubor = jedna akce
+- `_data/` — texty stránek, program, kandidáti, kontakt
+- `_config.yml` — nastavení Jekyllu
+- `.pages.yml` — nastavení administrace Pages CMS (formuláře)
 - `style.css` — veškerý vzhled
 - `favicon.svg` — ikona do záložky prohlížeče
-- `sitemap.xml`, `robots.txt` — pro vyhledávače (Google apod.)
-- `images/kandidati/` — fotky kandidátů
+- `robots.txt` — pro vyhledávače; `sitemap.xml` se generuje automaticky (plugin jekyll-sitemap)
+- `images/` — fotky (i ty nahrané přes administraci), `soubory/` — soubory ke stažení
 - `CNAME` — pro GitHub Pages (viz níže), obsahuje `www.aktivnijablonec.cz`
 - `og-image-sablona.html` — návrh obrázku pro náhled při sdílení odkazu na Facebooku/WhatsAppu (viz níže, není ještě aktivní)
 
@@ -39,9 +47,8 @@ Až bude web nasazený, zkontrolujte, že:
 
 ## Než pole živě
 Pokud se doména liší od `aktivnijablonec.cz`, nahraďte ji v těchto souborech:
-- `sitemap.xml` (3× `<loc>`)
+- `_config.yml` (řádek `url:`)
 - `robots.txt` (řádek `Sitemap:`)
-- `index.html`, `o-nas.html`, `akce.html` — tagy `og:url` a `canonical`
 
 ## Registrace u Googlu (volitelné, ale doporučené)
 1. Přidat web do [Google Search Console](https://search.google.com/search-console)

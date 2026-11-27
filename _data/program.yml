@@ -1,0 +1,44 @@
+oblasti:
+  - nazev: Bydlení, rodina a moderní úřad
+    kratky_popis: Nové parcely pro rodinné domy, rychlejší rekonstrukce obecních bytů, otevřený úřad a nové infocentrum pro naše město.
+    uvod: Město tvoří lidé. Naší snahou je vytvořit podmínky, aby mladí z Jablonce nad Jizerou neodcházeli a všichni se zde cítili rovnocenní. Informovanost je základem k oboustranné slušné komunikaci.
+    body:
+      - nadpis: Nové parcely pro stavbu domů
+        text: připravíme další vlnu prodeje parcel na Tříči a vyhledáme nové lokace pro rodinnou výstavbu.
+      - nadpis: Udržitelné obecní bydlení
+        text: zrychlíme rekonstrukce městských bytů a nastavíme transparentní kontrolu jejich využívání.
+      - nadpis: Otevřený městský úřad
+        text: zavedeme srozumitelnou a slušnou komunikaci úřadu vůči občanům a modernizujeme úřední desky.
+      - nadpis: Nové infocentrum
+        text: zvýšíme prezentaci a medializaci města — vytvoříme důstojné zázemí pro podporu cestovního ruchu.
+  - nazev: Kvalitní škola a aktivní volný čas pro všechny
+    kratky_nazev: Kvalitní škola a aktivní volný čas
+    kratky_popis: Moderní školství, dokončení inline dráhy a cyklostezky, naučné stezky a celoroční koupaliště i lyžařský areál.
+    uvod: Investice do dětí a spolkového života jsou nejlepší investicí do budoucnosti našeho města.
+    body:
+      - nadpis: Škola jako srdce obce
+        text: podpoříme naši Mateřskou, Základní a Základní uměleckou školu, budeme pokračovat v modernizaci učeben a podpoříme profesní růst pedagogů.
+      - nadpis: Inline dráha, cyklostezka a naučné stezky
+        text: dokončíme projekt in-line dráhy, zahájíme přípravu městské cyklostezky a vybudujeme naučné stezky po našem krásném okolí.
+      - nadpis: Moderní koupaliště a lyžařský areál
+        text: investujeme do modernizace koupaliště a městského skiareálu, ať nabízejí skvělé služby místním i turistům po celý rok.
+      - nadpis: Podpora spolků a živnostníků
+        text: budeme úzce spolupracovat se všemi místními spolky a podpoříme podmínky pro rozvoj místních podnikatelů.
+  - nazev: Bezpečná infrastruktura a Senior taxi
+    kratky_popis: Sousedské taxi pro seniory, revitalizace náměstí a bezpečnější ulice i zastávky pro všechny.
+    uvod: Péče o veřejný prostor a důstojný život pro starší spoluobčany.
+    body:
+      - nadpis: Sousedské taxi pro naše seniory
+        text: zavedeme obecní službu — pohodlnou a dostupnou dopravu na nákupy a k lékařům do sousedních měst.
+      - nadpis: Revitalizace náměstí
+        text: zahájíme postupnou obnovu a zatraktivnění našeho náměstí, aby se stalo živým centrem města.
+      - nadpis: Bezpečnější ulice a zastávky
+        text: zvýšíme bezpečnost chodců a dětí, zmodernizujeme autobusové zastávky a zajistíme pravidelnou údržbu veřejných prostranství a zeleně.
+  - nazev: Aktivní dotace a odpovědné hospodaření
+    kratky_popis: Aktivní vyhledávání krajských, státních i evropských dotací a smysluplné investice do rozvoje města.
+    uvod: Nechceme zatěžovat městský rozpočet více, než je nutné. Budeme investovat chytrým využitím všech zdrojů.
+    body:
+      - nadpis: Aktivní vyhledávání dotačních programů
+        text: vytvoříme systém pro získávání krajských, státních i evropských dotací na rozvoj infrastruktury, školy, sportovišť a kultury.
+      - nadpis: Smysluplné investice
+        text: každá částka z rozpočtu musí mít jasný přínos pro obyvatele celého Jablonce nad Jizerou.

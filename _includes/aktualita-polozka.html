@@ -1,0 +1,10 @@
+{%- assign p = include.prispevek -%}
+<div class="event">
+  {% include datum.html datum=p.date %}
+  <div>
+    {% if p.stitek %}<span class="tag">{{ p.stitek }}</span>{% endif %}
+    <h3><a href="{{ p.url }}">{{ p.title }}</a></h3>
+    <p>{{ p.content | strip_html | normalize_whitespace | truncatewords: 45, "…" }}</p>
+    <p><a href="{{ p.url }}">Číst celý příspěvek →</a></p>
+  </div>
+</div>

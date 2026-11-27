@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<section class="page-header">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#ffd966;">{% if page.stitek %}{{ page.stitek }} · {% endif %}{% include datum-dlouhe.html datum=page.date %}</span>
+    <h1 class="poster-text">{{ page.title }}</h1>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <article class="post">
+      {% if page.foto %}<img class="post-photo" src="{{ page.foto }}" alt="{{ page.title | escape }}">{% endif %}
+
+      <div class="post-body">
+        {{ content }}
+      </div>
+
+      {% if page.galerie and page.galerie.size > 0 %}
+      <h2 class="post-subhead">Fotogalerie</h2>
+      <div class="gallery">
+        {% for foto in page.galerie %}
+        <a href="{{ foto }}" target="_blank" rel="noopener"><img src="{{ foto }}" alt="Fotka {{ forloop.index }} — {{ page.title | escape }}" loading="lazy"></a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% if page.prilohy and page.prilohy.size > 0 %}
+      <h2 class="post-subhead">Ke stažení</h2>
+      <ul class="attachments">
+        {% for priloha in page.prilohy %}
+        {%- assign jmeno_souboru = priloha.soubor | split: "/" | last -%}
+        <li><a href="{{ priloha.soubor }}" download>{{ priloha.nazev | default: jmeno_souboru }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      <p class="post-back"><a href="/aktuality/">← Všechny aktuality</a></p>
+    </article>
+  </div>
+</section>
