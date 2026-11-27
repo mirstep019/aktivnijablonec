@@ -6,8 +6,7 @@ description: Aktivní Jablonec — sdružení nezávislých kandidátů v Jablon
 {%- assign uvod = site.data.uvod -%}
 {%- assign web = site.data.web -%}
 {%- assign ma_site = false -%}
-{%- assign ma_fb = false -%}
-{%- if web.facebook != "" and web.facebook -%}{%- assign ma_site = true -%}{%- assign ma_fb = true -%}{%- endif -%}
+{%- if web.facebook != "" and web.facebook -%}{%- assign ma_site = true -%}{%- endif -%}
 {%- if web.instagram != "" and web.instagram -%}{%- assign ma_site = true -%}{%- endif -%}
 
 <section class="hero hero-compact">
@@ -145,20 +144,13 @@ description: Aktivní Jablonec — sdružení nezávislých kandidátů v Jablon
 {%- comment -%} ---------- Sociální sítě ---------- {%- endcomment -%}
 {% if ma_site %}
 <section class="alt">
-  <div class="wrap social-section{% if ma_fb and web.zobrazit_facebook_prispevky %} has-feed{% endif %}">
+  <div class="wrap social-section">
     <div>
       <span class="eyebrow">Sledujte nás</span>
       <h2>Novinky i na sociálních sítích</h2>
       <p class="social-text">Fotky z akcí, pozvánky a rychlé informace o dění ve městě zveřejňujeme také na sociálních sítích.</p>
       <div class="social-row">{% include socialni-site.html %}</div>
     </div>
-    {% if ma_fb and web.zobrazit_facebook_prispevky %}
-    <div class="fb-feed" data-fb-url="{{ web.facebook }}">
-      <p><strong>Poslední příspěvky z Facebooku</strong></p>
-      <p class="fb-note">Po kliknutí se načte obsah z Facebooku. Facebook přitom může ukládat cookies.</p>
-      <button type="button" class="btn btn-primary" data-fb-load>Zobrazit příspěvky</button>
-    </div>
-    {% endif %}
   </div>
 </section>
 {% endif %}
@@ -175,16 +167,3 @@ description: Aktivní Jablonec — sdružení nezávislých kandidátů v Jablon
     </div>
   </div>
 </section>
-
-<script>
-document.querySelectorAll('[data-fb-load]').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var box = b.closest('.fb-feed');
-    var w = Math.min(500, Math.max(280, Math.floor(box.clientWidth)));
-    var src = 'https://www.facebook.com/plugins/page.php?href=' + encodeURIComponent(box.getAttribute('data-fb-url')) +
-      '&tabs=timeline&width=' + w + '&height=560&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false';
-    box.innerHTML = '<iframe title="Příspěvky z Facebooku" src="' + src + '" width="' + w + '" height="560" style="border:none;overflow:hidden;max-width:100%" scrolling="no" frameborder="0" allowfullscreen="true" allow="encrypted-media; picture-in-picture; web-share"></iframe>';
-    box.classList.add('loaded');
-  });
-});
-</script>
